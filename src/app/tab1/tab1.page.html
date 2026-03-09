@@ -1,0 +1,40 @@
+<ion-content [fullscreen]="true">
+  
+  <div *ngIf="resumen">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12">
+          <app-dashboard-card titulo="Saldo Total" [monto]="resumen.saldoTotal" tipo="balance" icono="wallet"></app-dashboard-card>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <app-dashboard-card titulo="Ingresos" [monto]="resumen.ingresosMes" tipo="ingreso" icono="arrow-up-circle"></app-dashboard-card>
+        </ion-col>
+        <ion-col size="6">
+          <app-dashboard-card titulo="Gastos" [monto]="resumen.gastosMes" tipo="gasto" icono="arrow-down-circle"></app-dashboard-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="ion-padding" *ngIf="resumen.categorias.length > 0">
+      <h2 style="font-weight: bold; margin-bottom: 20px;">Análisis de Gastos</h2>
+      
+      <div *ngFor="let cat of resumen.categorias" style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+          <span style="font-weight: 500;">{{ cat.nombre }}</span>
+          <span style="color: var(--ion-color-medium);">${{ cat.monto }} ({{ cat.porcentaje | percent:'1.0-0' }})</span>
+        </div>
+        <ion-progress-bar [value]="cat.porcentaje" [color]="cat.color" style="height: 10px; border-radius: 5px;"></ion-progress-bar>
+      </div>
+    </div>
+
+    <app-empty-state 
+      *ngIf="resumen.categorias.length === 0" 
+      icon="pie-chart-outline" 
+      title="Sin Análisis" 
+      message="Registra tus primeros gastos para ver el análisis.">
+    </app-empty-state>
+  </div>
+
+</ion-content>

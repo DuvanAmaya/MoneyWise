@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="confirmarEliminacion()" color="danger">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="transaccion">
+  
+  <div *ngIf="transaccion.foto" style="text-align: center; margin-bottom: 20px;">
+    <ion-img 
+      [src]="transaccion.foto" 
+      (click)="isModalOpen = true"
+      style="border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); max-height: 300px; object-fit: cover;">
+    </ion-img>
+    <p style="color: var(--ion-color-medium); font-size: 12px; margin-top: 5px;">
+      Toca la foto para ampliar
+    </p>
+  </div>
+  
+  <div *ngIf="!transaccion.foto" style="text-align: center; margin-bottom: 20px; padding: 40px; background: #f4f5f8; border-radius: 15px;">
+    <ion-icon name="receipt-outline" style="font-size: 60px; color: #92949c;"></ion-icon>
+    <p style="color: #92949c;">Sin comprobante adjunto</p>
+  </div>
+
+  <ion-list lines="none" style="background: transparent;">
+    <ion-item>
+      <ion-label color="medium">Monto</ion-label>
+      <ion-note slot="end" style="font-size: 28px; font-weight: bold;" [color]="transaccion.tipo === 'ingreso' ? 'success' : 'danger'">
+        {{ transaccion.tipo === 'ingreso' ? '+' : '-' }} ${{ transaccion.monto }}
+      </ion-note>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label color="medium">Categoría</ion-label>
+      <ion-note slot="end" style="font-size: 18px; color: var(--ion-color-dark);">{{ transaccion.categoria }}</ion-note>
+    </ion-item>
+
+    <ion-item>
+      <ion-label color="medium">Fecha</ion-label>
+      <ion-note slot="end">{{ transaccion.fecha | date:'medium' }}</ion-note>
+    </ion-item>
+
+    <ion-item *ngIf="transaccion.descripcion">
+      <ion-label position="stacked" color="medium">Descripción</ion-label>
+      <p style="margin-top: 10px; font-size: 16px; color: var(--ion-color-dark);">{{ transaccion.descripcion }}</p>
+    </ion-item>
+  </ion-list>
+
+  <!-- MODAL DE GALERÍA DE FOTO -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false">
+    <ng-template>
+      <app-photo-gallery-modal 
+        [photoUrl]="transaccion.foto" 
+        (onClose)="isModalOpen = false">
+      </app-photo-gallery-modal>
+    </ng-template>
+  </ion-modal>
+</ion-content>

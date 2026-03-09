@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Historial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <!-- NUEVA BARRA DE FILTRO -->
+  <app-filter-bar 
+    [filtroActual]="filtroTipo" 
+    (onSearch)="buscar($event)" 
+    (onFilterChange)="cambiarFiltro($event)">
+  </app-filter-bar>
+
+  <!-- LISTA DE TRANSACCIONES CON PIPES -->
+  <ion-list>
+    <app-transaction-item 
+      *ngFor="let t of transacciones | filterByType:filtroTipo | searchByText:textoBuscar"
+      [transaccion]="t"
+      (onEdit)="prepararEdicion($event)"
+      (onDelete)="confirmarEliminacion($event)"
+      (onView)="abrirDetalles($event)">
+    </app-transaction-item>
+
+    <!-- ESTADO VACÍO -->
+    <app-empty-state 
+      *ngIf="(transacciones | filterByType:filtroTipo | searchByText:textoBuscar)?.length === 0"
+      icon="receipt-outline"
+      title="Sin transacciones"
+      message="Parece que aún no tienes movimientos registrados.">
+    </app-empty-state>
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button id="open-modal" color="tertiary" (click)="prepararNueva()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- MODAL DE CREACIÓN/EDICIÓN -->
+  <ion-modal trigger="open-modal" [initialBreakpoint]="0.75" [breakpoints]="[0, 0.75, 1]">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ transaccionSeleccionada ? 'Editar' : 'Nueva' }} Transacción</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <app-transaction-form 
+          [transaccionToEdit]="transaccionSeleccionada"
+          (onSave)="guardarTransaccion($event)">
+        </app-transaction-form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

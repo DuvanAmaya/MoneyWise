@@ -1,0 +1,5 @@
+<ion-note 
+  [color]="type === 'ingreso' ? 'success' : type === 'gasto' ? 'danger' : 'dark'"
+  [ngStyle]="{'font-size': size === 'large' ? '28px' : size === 'medium' ? '18px' : '14px', 'font-weight': 'bold'}">
+  {{ type === 'ingreso' ? '+' : type === 'gasto' ? '-' : '' }} ${{ amount }}
+</ion-note>

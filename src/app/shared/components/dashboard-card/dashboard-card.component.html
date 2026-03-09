@@ -1,0 +1,14 @@
+<ion-card [color]="tipo === 'ingreso' ? 'success' : tipo === 'gasto' ? 'danger' : 'primary'">
+  <ion-card-header>
+    <ion-card-subtitle style="color: white; display: flex; align-items: center; gap: 8px;">
+      <ion-icon [name]="icono" size="large"></ion-icon> 
+      {{ titulo }}
+    </ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <h2 style="font-size: 2rem; font-weight: bold; color: white; margin-top: 5px;">
+      {{ monto | currency:'COP':'symbol-narrow':'1.0-0' }}
+    </h2>
+  </ion-card-content>
+</ion-card>

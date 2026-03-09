@@ -1,0 +1,12 @@
+<div style="margin-bottom: 15px; padding: 0 10px;">
+  <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+    <ion-label style="font-weight: bold; color: white;">{{ categoria }}</ion-label>
+    <ion-text style="color: white;">{{ monto | currency:'COP':'symbol-narrow':'1.0-0' }}</ion-text>
+  </div>
+  
+  <ion-progress-bar 
+    [value]="porcentaje" 
+    [color]="color" 
+    style="height: 10px; border-radius: 5px;">
+  </ion-progress-bar>
+</div>
