@@ -1,0 +1,7 @@
+<ion-item [formGroup]="formGroup">
+  <ion-select [formControlName]="controlName" [label]="label" labelPlacement="floating">
+    <ion-select-option *ngFor="let op of opciones" [value]="op.valor">
+      {{ op.texto }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>

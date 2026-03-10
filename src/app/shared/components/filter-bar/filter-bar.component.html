@@ -1,0 +1,13 @@
+<ion-searchbar placeholder="Buscar transacciones..." (ionInput)="buscar($event)" animated="true"></ion-searchbar>
+
+<ion-segment [value]="filtroActual" (ionChange)="cambiarFiltro($event)" style="margin-bottom: 10px;">
+  <ion-segment-button value="todos">
+    <ion-label>Todos</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="ingreso">
+    <ion-label>Ingresos</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="gasto">
+    <ion-label>Gastos</ion-label>
+  </ion-segment-button>
+</ion-segment>

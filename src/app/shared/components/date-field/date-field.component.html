@@ -1,0 +1,10 @@
+<ion-item [formGroup]="formGroup">
+  <ion-label color="medium" position="stacked">{{ label }}</ion-label>
+  <ion-datetime-button [datetime]="'fecha-' + controlName"></ion-datetime-button>
+  
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime [id]="'fecha-' + controlName" [formControlName]="controlName" presentation="date"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-item>

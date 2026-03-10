@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <div class="ion-padding ion-text-center">
+    <ion-avatar style="width: 100px; height: 100px; margin: 0 auto 20px;">
+      <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+    </ion-avatar>
+<div class="ion-padding ion-text-center" *ngIf="usuario">
+    <h2>{{ usuario.nombre }}</h2>
+    <p>{{ usuario.email }}</p>
+  </div>
+  </div>
+
+  <ion-list inset="true">
+    <ion-item button detail="false" (click)="confirmarCerrarSesion()" color="light">
+      <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+      <ion-label color="danger">Cerrar Sesión</ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

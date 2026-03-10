@@ -1,0 +1,58 @@
+<form [formGroup]="transactionForm" (ngSubmit)="guardar()">
+  <ion-list lines="inset">
+    
+    <app-select-field 
+      [formGroup]="transactionForm" 
+      controlName="tipo" 
+      label="Tipo de Transacción"
+      [opciones]="[
+        {valor: 'ingreso', texto: 'Ingreso'}, 
+        {valor: 'gasto', texto: 'Gasto'}
+      ]">
+    </app-select-field>
+
+    <app-input-field 
+      [formGroup]="transactionForm" 
+      controlName="categoria" 
+      label="Categoría" 
+      placeholder="Ej: Comida, Ropa, Salario">
+    </app-input-field>
+
+    <app-input-field 
+      [formGroup]="transactionForm" 
+      controlName="monto" 
+      type="number" 
+      label="Monto ($)" 
+      placeholder="0.00">
+    </app-input-field>
+
+    <ion-item>
+      <ion-textarea 
+        formControlName="descripcion" 
+        label="Descripción" 
+        labelPlacement="floating" 
+        placeholder="Opcional" 
+        [autoGrow]="true">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- BLOQUE DE FOTO REEMPLAZADO -->
+    <app-photo-selector 
+      *ngIf="!fotoTemporal" 
+      (photoCaptured)="fotoTemporal = $event">
+    </app-photo-selector>
+
+    <app-photo-preview 
+      *ngIf="fotoTemporal" 
+      [photoUrl]="fotoTemporal" 
+      (onRemove)="fotoTemporal = undefined">
+    </app-photo-preview>
+
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" type="submit" [disabled]="transactionForm.invalid" color="primary">
+      {{ transaccionToEdit ? 'Actualizar' : 'Guardar' }} Transacción
+    </ion-button>
+  </div>
+</form>
